@@ -21,4 +21,21 @@ function renderTasks() {
     list.appendChild(li);
   });
 }
+function updateTaskCount() {
+  const count = tasks.length;
+  document.title = `Collab To-Do (${count})`;
+}
+
+function renderTasks() {
+  const list = document.getElementById("task-list");
+  list.innerHTML = "";
+
+  tasks.forEach((task) => {
+    const li = document.createElement("li");
+    li.textContent = task;
+    list.appendChild(li);
+  });
+
+  updateTaskCount(); // 👈 add this here
+}
 
